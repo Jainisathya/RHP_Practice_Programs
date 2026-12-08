@@ -1,0 +1,41 @@
+package rhp;
+import java.util.*;
+public class Rabbit {
+public static void main(String[] args) {
+	Scanner sc=new Scanner(System.in);
+	int r=sc.nextInt();
+	int c=sc.nextInt();
+	char[][] mat=new char[r][c];
+	Queue<int[]> q=new LinkedList<>();
+	boolean[][] vis=new boolean[r][c];
+	for(int i=0;i<r;i++) {
+		for(int j=0;j<c;j++) {
+			mat[i][j]=sc.next().charAt(0);
+			if(mat[i][j]=='R') {
+				q.offer(new int[] {i,j,0});
+				vis[i][j]=true;
+			}
+		}
+	}
+	int[][] diff= {{0,1},{0,-1},{1,0},{1,-1},{1,1},{-1,1},{-1,-1},{-1,0}};
+	while(!q.isEmpty()) {
+		int[] arr=q.poll();
+		int row=arr[0];
+		int col=arr[1];
+		int stc=arr[2];
+		if(mat[row][col]=='C') {
+			System.out.println(stc);
+			return;
+		}
+		for(int k=0;k<8;k++) {
+			int ar=row+diff[k][0];
+			int ac=col+diff[k][1];
+			if(ar>=0 && ar<r && ac>=0 && ac<c && (mat[ar][ac]=='0' || mat[ar][ac]=='C') && !vis[ar][ac]) {
+				q.offer(new int[] {ar,ac,stc+1});
+				vis[ar][ac]=true;
+			}
+		}
+	}
+	System.out.println("No Path Exists");
+}
+}
